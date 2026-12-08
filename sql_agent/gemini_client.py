@@ -3,7 +3,7 @@ from sql_agent.config import AI_PROVIDER
 
 def get_ai_response(prompt):
     """
-    Generate a response using the selected AI provider.
+    Generate a SQL response using the selected provider.
     """
 
     if AI_PROVIDER == "mock":
@@ -14,16 +14,22 @@ def get_ai_response(prompt):
             return "SELECT * FROM sales"
 
         elif "total sales" in question:
-            return "SELECT SUM(quantity * price) AS total_sales FROM sales"
+            return (
+                "SELECT SUM(quantity * price) "
+                "AS total_sales FROM sales"
+            )
 
         elif "products" in question:
             return "SELECT product_name FROM sales"
 
         elif "electronics" in question:
-            return "SELECT * FROM sales WHERE category = 'Electronics'"
+            return (
+                "SELECT * FROM sales "
+                "WHERE category = 'Electronics'"
+            )
 
         else:
-            return "SELECT * FROM sales"
+            return None
 
     else:
         raise ValueError("Unsupported AI provider.")

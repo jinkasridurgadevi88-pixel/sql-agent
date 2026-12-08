@@ -1,7 +1,11 @@
+
 import re
 import pandas as pd
 from sqlalchemy import text
 from sql_agent.database import engine
+
+
+MAX_ROWS = 100
 
 
 def is_safe_sql(sql_query):
@@ -56,8 +60,18 @@ def execute_query(sql_query):
         return None
 
     try:
+        # Remove trailing semicolon
+        cleaned_query = sql_query.strip().rstrip(";").strip()
+
+        # Add a row limit if one is not already present
+        if not re.search(r"\bLIMIT\b", cleaned_query, re.IGNORECASE):
+            cleaned_query += f" LIMIT {MAX_ROWS}"
+
         with engine.connect() as connection:
-            result = pd.read_sql(text(sql_query), connection)
+            result = pd.read_sql(
+                text(cleaned_query),
+                connection
+            )
 
         return result
 

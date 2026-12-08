@@ -16,7 +16,7 @@ st.set_page_config(
 # Sidebar
 st.sidebar.title("🤖 SQL Agent")
 
-st.sidebar.write("AI-Powered SQL Assistant")
+st.sidebar.write("SQL Assistant")
 
 st.sidebar.divider()
 
@@ -30,16 +30,26 @@ st.sidebar.write("• Streamlit")
 
 st.sidebar.divider()
 
-st.sidebar.caption("Developed as a Python portfolio project.")
+st.sidebar.caption("Built with Python, MySQL and Streamlit.")
 
 
 # Application title
-st.title("🤖 AI-Powered SQL Agent")
+st.title("🤖 SQL Agent")
 
 st.write(
-    "Ask questions about your database using natural language."
+    "An interactive SQL assistant that converts natural-language "
+    "questions into SQL queries, retrieves database results, "
+    "and displays them in an easy-to-understand format."
 )
 
+st.subheader("Example Questions")
+
+st.write("Try asking questions like:")
+
+st.write("• Show all sales")
+st.write("• What are the products?")
+st.write("• What are the total sales?")
+st.write("• Show electronics sales")
 
 # User input
 user_question = st.text_input(
@@ -50,32 +60,41 @@ user_question = st.text_input(
 # Generate SQL button
 if st.button("Generate SQL"):
 
-    if user_question:
+    if user_question.strip():
 
         with st.spinner("Generating SQL query..."):
 
             sql_query = generate_sql(user_question)
 
-        st.subheader("Generated SQL")
+        if sql_query is None:
 
-        st.code(sql_query, language="sql")
-
-        with st.spinner("Executing database query..."):
-
-            results = execute_query(sql_query)
-
-        if results is not None:
-
-            st.subheader("Query Results")
-
-            st.dataframe(
-                results,
-                width="stretch"
+            st.warning(
+                "Sorry, I couldn't understand your question. "
+                "Please try asking about sales, products, "
+                "total sales, or electronics."
             )
 
         else:
-            st.error("Unable to execute the SQL query.")
+
+            st.subheader("Generated SQL")
+
+            st.code(sql_query, language="sql")
+
+            with st.spinner("Executing database query..."):
+
+                results = execute_query(sql_query)
+
+            if results is not None:
+
+                st.subheader("Query Results")
+
+                st.dataframe(
+                    results,
+                    width="stretch"
+                )
+
+            else:
+                st.error("Unable to execute the SQL query.")
 
     else:
         st.warning("Please enter a question.")
-
