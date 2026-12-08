@@ -131,4 +131,4 @@ Through this project, I practised:
 
 ## Author
 
-Created as a beginner Python portfolio project.
+Created as a beginner Python project.
